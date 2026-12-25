@@ -1,0 +1,19 @@
+[package]
+name = "asciicat"
+version = "0.1.0"
+edition = "2021"
+authors = ["Stormwindsky"]
+license = "MIT-0 OR 0BSD"
+
+[dependencies]
+crossterm = "0.28"
+serde_json = "1"
+resvg = { version = "0.44", default-features = false }
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
